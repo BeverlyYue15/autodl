@@ -1,0 +1,15 @@
+python infer_ip_adapter_eeg_style.py \
+  --pretrained_model_name_or_path "black-forest-labs/FLUX.1-Kontext-dev" \
+  --checkpoint_dir "./style_adapter_eeg_1-80_multi_single_adapter/checkpoint-12000" \
+  --packed_dataset "/path/to/val_multi.pt" \
+  --original_pkl "original.pkl" \
+  --eeg_mean_path "eeg_mean.npy" \
+  --eeg_std_path "eeg_std.npy" \
+  --out_dir "results/single_adapter" \
+  --height 1024 \
+  --width 1024 \
+  --cond_size 512 \
+  --steps 25 \
+  --guidance_scale 3.5 \
+  --seed 1234 \
+  --eeg_adapter_type "single"

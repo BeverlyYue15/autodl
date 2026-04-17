@@ -1,0 +1,25 @@
+accelerate launch --config_file kontext_easycontrol.yaml train_ip_adapter_eeg.py \
+  --pretrained_model_name_or_path="black-forest-labs/FLUX.1-Kontext-dev" \
+  --output_dir="./ip_adapter_eeg_baseline" \
+  --packed_dataset="/path/to/train_multi.pt" \
+  --original_pkl="original.pkl" \
+  --transformed_pkl="transformed.pkl" \
+  --eeg_mean_path="eeg_mean.npy" \
+  --eeg_std_path="eeg_std.npy" \
+  --resolution=512 \
+  --train_batch_size=1 \
+  --gradient_accumulation_steps=4 \
+  --max_train_steps=12000 \
+  --learning_rate=1e-4 \
+  --lr_scheduler="constant" \
+  --lr_warmup_steps=0 \
+  --mixed_precision="bf16" \
+  --seed=0 \
+  --prompt="Using the provided EEG signals to perform style transfer." \
+  --num_workers=2 \
+  --save_every=500 \
+  --guidance_scale=3.5 \
+  --ip_num_tokens=4 \
+  --ip_image_embed_dim=768 \
+  --ip_scale=1.0 \
+  --use_i2i
